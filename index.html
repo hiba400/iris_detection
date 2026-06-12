@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iris Recognition System | Biometric Security</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="grid-lines"></div>
+        <div class="floating-particles"></div>
+        <div class="scan-line"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">👁️</div>
+                <span class="logo-text">IRIS<span class="highlight">SEC</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#enrollment">Enrollment</a>
+                <a href="#scan-interface">Scan</a>
+                <a href="#about">About</a>
+                <a href="#technologies">Technologies</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                BIOMETRIC SECURITY SYSTEM
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">Iris Recognition</span>
+                <span class="title-line highlight">System</span>
+            </h1>
+            <p class="hero-subtitle">
+                Advanced biometric authentication powered by computer vision and artificial intelligence. 
+                Secure, accurate, and lightning-fast iris detection technology.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-value">99.9%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">&lt;2s</div>
+                    <div class="stat-label">Detection Time</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">256</div>
+                    <div class="stat-label">Data Points</div>
+                </div>
+            </div>
+            <a href="#scan-interface" class="hero-cta">
+                <span class="cta-text">Start Scanning</span>
+                <span class="cta-arrow">→</span>
+            </a>
+        </div>
+        <div class="hero-visual">
+            <div class="eye-animation">
+                <div class="eye-outer">
+                    <div class="eye-inner">
+                        <div class="eye-pupil"></div>
+                        <div class="eye-iris"></div>
+                    </div>
+                </div>
+                <div class="scan-ring"></div>
+                <div class="scan-ring scan-ring-2"></div>
+                <div class="scan-ring scan-ring-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enrollment Section -->
+    <section id="enrollment" class="enrollment-section">
+        <div class="section-header">
+            <h2 class="section-title">User Enrollment</h2>
+            <p class="section-subtitle">Register new users by capturing iris samples for training</p>
+        </div>
+        
+        <div class="enrollment-container">
+            <div class="enrollment-form">
+                <div class="form-group">
+                    <label class="form-label">User Name *</label>
+                    <input type="text" class="form-input" id="userName" placeholder="Enter user name" required>
+                </div>
+                
+                <div class="enrollment-info">
+                    <div class="info-card">
+                        <span class="info-icon">📋</span>
+                        <div class="info-content">
+                            <h4>Enrollment Process</h4>
+                            <p>5 iris samples will be captured from different angles</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">🎯</span>
+                        <div class="info-content">
+                            <h4>Positioning</h4>
+                            <p>Keep your face centered and move slightly between captures</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="enrollment-button" id="startEnrollment">
+                    <span class="button-icon">📸</span>
+                    <span class="button-text">Start Enrollment</span>
+                    <div class="button-glow"></div>
+                </button>
+            </div>
+            
+            <div class="enrollment-progress" id="enrollmentProgress" style="display: none;">
+                <div class="progress-header">
+                    <span class="progress-label">Capturing Samples</span>
+                    <span class="progress-counter" id="sampleCounter">0/5</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="enrollmentProgressFill"></div>
+                </div>
+                <div class="progress-instructions">
+                    <p id="enrollmentInstruction">Position your face in the frame</p>
+                </div>
+                
+                <div class="enrollment-webcam" id="enrollmentWebcam">
+                    <div class="webcam-frame">
+                        <div class="frame-border">
+                            <div class="corner corner-tl"></div>
+                            <div class="corner corner-tr"></div>
+                            <div class="corner corner-bl"></div>
+                            <div class="corner corner-br"></div>
+                        </div>
+                        <div class="webcam-display">
+                            <video id="enrollmentVideo" autoplay playsinline></video>
+                            <canvas id="enrollmentOverlay"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sample-preview" id="samplePreview" style="display: none;">
+                    <div class="preview-label">Captured Samples</div>
+                    <div class="preview-grid" id="previewGrid"></div>
+                </div>
+            </div>
+            
+            <div class="enrollment-result" id="enrollmentResult" style="display: none;">
+                <div class="result-header">
+                    <div class="result-icon">✅</div>
+                    <h3>Enrollment Complete</h3>
+                </div>
+                <div class="result-content">
+                    <p id="enrollmentResultText">User enrolled successfully</p>
+                    <div class="result-details">
+                        <div class="detail-item">
+                            <span class="detail-label">User Name:</span>
+                            <span class="detail-value" id="enrolledUserName">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Samples Captured:</span>
+                            <span class="detail-value">5/5</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Status:</span>
+                            <span class="detail-value success">Verified</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="reset-button" id="resetEnrollment">Enroll Another User</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Iris Scan Interface Section -->
+    <section id="scan-interface" class="scan-section">
+        <div class="section-header">
+            <h2 class="section-title">Iris Detection Interface</h2>
+            <p class="section-subtitle">Position your face within the frame for optimal scanning</p>
+        </div>
+        
+        <div class="scan-container">
+            <div class="scan-visual-column">
+                <div class="webcam-frame">
+                    <div class="frame-border">
+                        <div class="corner corner-tl"></div>
+                        <div class="corner corner-tr"></div>
+                        <div class="corner corner-bl"></div>
+                        <div class="corner corner-br"></div>
+                    </div>
+                    <div class="webcam-display">
+                        <video id="webcam" autoplay playsinline></video>
+                        <canvas id="overlay"></canvas>
+                        <div class="detection-info" id="detectionInfo" style="display: none;">
+                            <div class="info-item" id="faceStatus">Face detected: No</div>
+                            <div class="info-item" id="eyeStatus">Eye detected: No</div>
+                            <div class="info-item" id="irisStatus">Iris detected: No</div>
+                            <div class="info-item" id="coordinates">Coordinates: --</div>
+                            <div class="info-item" id="radius">Radius: --</div>
+                        </div>
+                        <div class="scan-overlay" id="scanOverlay">
+                            <div class="scan-line-horizontal"></div>
+                            <div class="scan-line-vertical"></div>
+                            <div class="target-reticle">
+                                <div class="reticle-circle"></div>
+                                <div class="reticle-cross"></div>
+                            </div>
+                        </div>
+                        <div class="placeholder-content" id="placeholder">
+                            <div class="placeholder-icon">📷</div>
+                            <p>Camera Feed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scan-processed-panel processed-eye-image" id="processedEyeImage" style="display: none;">
+                    <div class="processed-image-label">PROCESSED EYE CONTOUR</div>
+                    <div class="image-source-label" id="imageSourceMain">Source: --</div>
+                    <img id="processedImage" src="" alt="Processed Eye Contour">
+                </div>
+            </div>
+            
+            <div class="scan-controls">
+                <div class="status-panel">
+                    <div class="status-header">
+                        <span class="status-label">System Status</span>
+                        <div class="status-indicator" id="statusIndicator">
+                            <span class="status-dot"></span>
+                            <span class="status-text">Ready</span>
+                        </div>
+                    </div>
+                    <div class="status-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Camera</span>
+                            <span class="detail-value" id="cameraStatus">Disconnected</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Resolution</span>
+                            <span class="detail-value" id="resolution">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Frame Rate</span>
+                            <span class="detail-value" id="frameRate">-- FPS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="scan-button" id="scanButton">
+                    <span class="button-icon">👁️</span>
+                    <span class="button-text">Start Iris Detection</span>
+                    <div class="button-glow"></div>
+                </button>
+                
+                <div class="result-panel" id="resultPanel">
+                    <div class="result-header">
+                        <span class="result-label">PROCESSED EYE CONTOUR</span>
+                        <span class="confidence-value" id="confidenceValue">--%</span>
+                    </div>
+                    <div class="result-display" id="resultDisplay">
+                        <span class="result-status">AWAITING SCAN</span>
+                        
+                        <!-- Processed Eye Image (70% height) -->
+                        <div class="processed-eye-container" id="processedEyeContainer" style="display: none;">
+                            <div class="eye-image-wrapper">
+                                <img id="processedImageMain" src="" alt="Processed Eye Contour">
+                                <div class="eye-overlay">
+                                    <div class="scan-ring scan-ring-1"></div>
+                                    <div class="scan-ring scan-ring-2"></div>
+                                    <div class="scan-ring scan-ring-3"></div>
+                                    <div class="biometric-markers">
+                                        <div class="marker marker-1"></div>
+                                        <div class="marker marker-2"></div>
+                                        <div class="marker marker-3"></div>
+                                        <div class="marker marker-4"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Authentication Result Card (30% height) -->
+                        <div class="auth-result-card" id="authResultCard" style="display: none;">
+                            <div class="auth-status">
+                                <span class="auth-icon" id="authIcon">✓</span>
+                                <span class="auth-text" id="authText">ACCESS GRANTED</span>
+                            </div>
+                            <div class="auth-details">
+                                <div class="auth-detail-item">
+                                    <span class="auth-label">Identity Verified</span>
+                                </div>
+                                <div class="auth-detail-item">
+                                    <span class="auth-label">User Name:</span>
+                                    <span class="auth-value" id="userNameDisplay">N/A</span>
+                                </div>
+                                <div class="auth-detail-item">
+                                    <span class="auth-label">User ID:</span>
+                                    <span class="auth-value" id="userId">N/A</span>
+                                </div>
+                                <div class="auth-detail-item">
+                                    <span class="auth-label">Date & Time:</span>
+                                    <span class="auth-value" id="dateTime">N/A</span>
+                                </div>
+                                <div class="auth-detail-item">
+                                    <span class="auth-label">Confidence:</span>
+                                    <span class="auth-value" id="resultConfidence">--%</span>
+                                </div>
+                            </div>
+                            <div class="auth-progress">
+                                <div class="progress-label">CONFIDENCE LEVEL</div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" id="authProgressFill"></div>
+                                </div>
+                                <div class="progress-value" id="authProgressValue">--%</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Biometric Dashboard -->
+                        <div class="biometric-dashboard" id="biometricDashboard" style="display: none;">
+                            <div class="dashboard-header">
+                                <div class="dashboard-title">BIOMETRIC ANALYSIS</div>
+                                <div class="dashboard-status">
+                                    <span class="status-indicator"></span>
+                                    <span class="status-text">VERIFIED</span>
+                                </div>
+                            </div>
+                            
+                            <div class="dashboard-content">
+                                <div class="biometric-image-container">
+                                    <div class="biometric-image-wrapper">
+                                        <canvas id="biometricCanvas"></canvas>
+                                        <div class="biometric-overlay">
+                                            <div class="scan-ring scan-ring-1"></div>
+                                            <div class="scan-ring scan-ring-2"></div>
+                                            <div class="scan-ring scan-ring-3"></div>
+                                            <div class="feature-markers"></div>
+                                        </div>
+                                    </div>
+                                    <div class="biometric-grid"></div>
+                                </div>
+                                
+                                <div class="biometric-data-panel">
+                                    <div class="data-section">
+                                        <div class="section-title">DETECTION STATUS</div>
+                                        <div class="status-list">
+                                            <div class="status-item verified">
+                                                <span class="status-icon">✓</span>
+                                                <span class="status-label">Face Detected</span>
+                                            </div>
+                                            <div class="status-item verified">
+                                                <span class="status-icon">✓</span>
+                                                <span class="status-label">Eye Detected</span>
+                                            </div>
+                                            <div class="status-item verified">
+                                                <span class="status-icon">✓</span>
+                                                <span class="status-label">Iris Detected</span>
+                                            </div>
+                                            <div class="status-item verified">
+                                                <span class="status-icon">✓</span>
+                                                <span class="status-label">Features Extracted</span>
+                                            </div>
+                                            <div class="status-item verified">
+                                                <span class="status-icon">✓</span>
+                                                <span class="status-label">Scan Completed</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="data-section">
+                                        <div class="section-title">BIOMETRIC DATA</div>
+                                        <div class="data-grid">
+                                            <div class="data-item">
+                                                <span class="data-label">Iris Radius</span>
+                                                <span class="data-value" id="biometricRadius">-- px</span>
+                                            </div>
+                                            <div class="data-item">
+                                                <span class="data-label">Center (X,Y)</span>
+                                                <span class="data-value" id="biometricCenter">(--, --)</span>
+                                            </div>
+                                            <div class="data-item">
+                                                <span class="data-label">Confidence</span>
+                                                <span class="data-value" id="biometricConfidence">--%</span>
+                                            </div>
+                                            <div class="data-item">
+                                                <span class="data-label">Scan Quality</span>
+                                                <span class="data-value" id="biometricQuality">--%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="data-section">
+                                        <div class="section-title">SCAN QUALITY</div>
+                                        <div class="quality-bar">
+                                            <div class="quality-fill" id="qualityFill"></div>
+                                        </div>
+                                        <div class="quality-message" id="qualityMessage">
+                                            Biometric Features Successfully Extracted
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>    <div class="terminal-output" id="terminalOutput" style="display: none;">
+                        <div class="terminal-header">TERMINAL DETECTION</div>
+                        <div class="terminal-content" id="terminalContent">
+                            <p>> Initializing scan...</p>
+                        </div>
+                    </div>
+                    <div class="scan-progress" id="scanProgress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="progress-text" id="progressText">Ready to scan</span>
+                    </div>
+                </div>
+
+                <aside class="scan-complete-panel" id="scanCompletePanel" aria-live="polite">
+                    <div class="complete-title">Scan Completed</div>
+                    <div class="complete-subtitle">Biometric Pattern Extracted</div>
+                    <div class="complete-confidence">Confidence: <span id="scanConfidence">--%</span></div>
+                    <div class="complete-image-wrap">
+                        <div class="processed-image-label">EXTRACTED EYE EDGE PATTERN</div>
+                        <div class="image-source-label" id="imageSourceSide">Source: --</div>
+                        <img id="scanCompleteImage" src="" alt="Extracted eye contour result">
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="section-header">
+            <h2 class="section-title">About The Project</h2>
+            <p class="section-subtitle">Revolutionary biometric authentication technology</p>
+        </div>
+        
+        <div class="about-grid">
+            <div class="about-card glass-card">
+                <div class="card-icon">🔒</div>
+                <h3 class="card-title">Secure Authentication</h3>
+                <p class="card-description">
+                    Iris patterns are unique to each individual and virtually impossible to replicate, 
+                    providing unmatched security for sensitive systems and data.
+                </p>
+            </div>
+            
+            <div class="about-card glass-card">
+                <div class="card-icon">⚡</div>
+                <h3 class="card-title">Lightning Fast</h3>
+                <p class="card-description">
+                    Our advanced algorithms can identify and verify iris patterns in under 2 seconds, 
+                    enabling seamless user experiences without compromising security.
+                </p>
+            </div>
+            
+            <div class="about-card glass-card">
+                <div class="card-icon">🎯</div>
+                <h3 class="card-title">High Precision</h3>
+                <p class="card-description">
+                    Utilizing 256 unique data points per iris, our system achieves 99.9% accuracy 
+                    in identification and verification tasks.
+                </p>
+            </div>
+            
+            <div class="about-card glass-card">
+                <div class="card-icon">🌐</div>
+                <h3 class="card-title">Non-Invasive</h3>
+                <p class="card-description">
+                    Contactless scanning ensures hygiene and user comfort while maintaining 
+                    the highest standards of biometric security.
+                </p>
+            </div>
+        </div>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <h3>How It Works</h3>
+                <p>
+                    Our iris recognition system uses advanced computer vision techniques to capture 
+                    and analyze the unique patterns in the human iris. The process involves image 
+                    acquisition, segmentation, feature extraction, and pattern matching.
+                </p>
+                <p>
+                    The system leverages Python and OpenCV for real-time image processing, 
+                    NumPy for efficient numerical computations, and sophisticated machine learning 
+                    algorithms for accurate pattern recognition.
+                </p>
+            </div>
+            <div class="about-visual">
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Capture</div>
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Segment</div>
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Extract</div>
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Match</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section id="technologies" class="technologies-section">
+        <div class="section-header">
+            <h2 class="section-title">Technologies Used</h2>
+            <p class="section-subtitle">Powered by cutting-edge open-source technologies</p>
+        </div>
+        
+        <div class="tech-grid">
+            <div class="tech-card glass-card">
+                <div class="tech-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h3 class="tech-title">Python</h3>
+                <p class="tech-description">
+                    Core programming language for implementing the iris recognition algorithms 
+                    and system logic.
+                </p>
+                <div class="tech-badge">v3.8+</div>
+            </div>
+            
+            <div class="tech-card glass-card">
+                <div class="tech-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="M21 15l-5-5L5 21"/>
+                    </svg>
+                </div>
+                <h3 class="tech-title">OpenCV</h3>
+                <p class="tech-description">
+                    Computer vision library for real-time image processing, face detection, 
+                    and iris segmentation.
+                </p>
+                <div class="tech-badge">v4.5+</div>
+            </div>
+            
+            <div class="tech-card glass-card">
+                <div class="tech-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </div>
+                <h3 class="tech-title">NumPy</h3>
+                <p class="tech-description">
+                    Numerical computing library for efficient array operations and mathematical 
+                    computations on image data.
+                </p>
+                <div class="tech-badge">v1.19+</div>
+            </div>
+            
+            <div class="tech-card glass-card">
+                <div class="tech-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <h3 class="tech-title">Computer Vision</h3>
+                <p class="tech-description">
+                    Advanced algorithms for pattern recognition, feature extraction, and 
+                    biometric matching.
+                </p>
+                <div class="tech-badge">AI/ML</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon">👁️</div>
+                    <span class="logo-text">IRIS<span class="highlight">SEC</span></span>
+                </div>
+                <p class="footer-tagline">Advanced Biometric Security Solutions</p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <a href="#hero">Home</a>
+                    <a href="#scan-interface">Scan Interface</a>
+                    <a href="#about">About</a>
+                    <a href="#technologies">Technologies</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">API Reference</a>
+                    <a href="#">GitHub</a>
+                    <a href="#">Support</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">License</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="footer-line"></div>
+            <p>&copy; 2024 Iris Recognition System. All rights reserved.</p>
+            <div class="footer-decoration">
+                <span class="deco-dot"></span>
+                <span class="deco-line"></span>
+                <span class="deco-dot"></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

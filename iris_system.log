@@ -1,0 +1,32 @@
+2026-06-12 18:49:19,075 - utils - INFO - Initializing Iris Recognition System
+2026-06-12 18:49:19,227 - utils - INFO - System initialized successfully
+2026-06-12 18:49:19,228 - utils - INFO - Starting Iris Recognition System
+2026-06-12 18:49:29,385 - utils - INFO - Camera initialized: 1280.0x720.0 @ 30.0 FPS
+2026-06-12 18:49:29,385 - utils - INFO - Starting detection loop
+2026-06-12 18:49:29,400 - utils - ERROR - Failed to read frame from camera
+2026-06-12 18:49:29,401 - utils - INFO - Cleaning up resources
+2026-06-12 18:49:29,423 - utils - INFO - Cleanup complete
+2026-06-12 18:51:37,387 - utils - INFO - Initializing Iris Recognition System
+2026-06-12 18:51:37,519 - utils - INFO - System initialized successfully
+2026-06-12 18:51:37,519 - utils - INFO - Starting Iris Recognition System
+2026-06-12 18:51:47,260 - utils - INFO - Camera initialized: 1280.0x720.0 @ 30.0 FPS
+2026-06-12 18:51:47,261 - utils - INFO - Starting detection loop
+2026-06-12 18:51:47,270 - utils - ERROR - Failed to read frame from camera
+2026-06-12 18:51:47,270 - utils - INFO - Cleaning up resources
+2026-06-12 18:51:47,293 - utils - INFO - Cleanup complete
+2026-06-12 18:53:54,233 - utils - INFO - Initializing Iris Recognition System
+2026-06-12 18:53:54,275 - utils - INFO - System initialized successfully
+2026-06-12 18:53:54,276 - utils - INFO - Starting Iris Recognition System
+2026-06-12 18:54:04,354 - utils - INFO - Camera initialized: 1280.0x720.0 @ 30.0 FPS
+2026-06-12 18:54:04,354 - utils - INFO - Starting detection loop
+2026-06-12 18:54:04,356 - utils - ERROR - Failed to read frame from camera
+2026-06-12 18:54:04,357 - utils - INFO - Cleaning up resources
+2026-06-12 18:54:04,375 - utils - INFO - Cleanup complete
+2026-06-12 19:20:44,792 - utils - INFO - Initializing Iris Recognition System
+2026-06-12 19:20:44,845 - utils - INFO - System initialized successfully
+2026-06-12 19:20:44,846 - utils - INFO - Starting Iris Recognition System
+2026-06-12 19:21:01,200 - utils - INFO - Camera initialized: 1280.0x720.0 @ 30.0 FPS
+2026-06-12 19:21:01,201 - utils - INFO - Starting detection loop
+2026-06-12 19:21:01,222 - utils - ERROR - Failed to read frame from camera
+2026-06-12 19:21:01,222 - utils - INFO - Cleaning up resources
+2026-06-12 19:21:01,260 - utils - INFO - Cleanup complete
